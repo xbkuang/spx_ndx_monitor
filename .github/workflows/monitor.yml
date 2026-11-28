@@ -1,0 +1,37 @@
+name: 美股均线与高低点监控
+
+on:
+  schedule:
+    # 每天 UTC 21:30 运行（覆盖美股冬/夏令时收盘后）
+    - cron: '30 21 * * 1-5'
+  workflow_dispatch: # 支持在 Actions 页面手动点按钮立即测试
+
+permissions:
+  contents: write # 允许脚本更新 market_state.json 后提交回仓库
+
+jobs:
+  run-monitor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 配置 Python 环境
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖包
+        run: pip install yfinance pandas requests numpy
+
+      - name: 运行监控脚本
+        env:
+          PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
+        run: python spx_ndx_monitor.py
+
+      - name: 保存并提交最新状态文件
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add market_state.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Update market state" && git push)
