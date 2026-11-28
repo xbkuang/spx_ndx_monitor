@@ -1,0 +1,27 @@
+{
+  "SPX": {
+    "name": "标普500指数 (SPX)",
+    "ma_notified_dates": {
+      "90": "2026-11-27",
+      "200": "2026-11-27"
+    },
+    "last_date": "2026-11-27",
+    "last_close": 7297.49,
+    "ath_price": 7818.93,
+    "drawdown_pct": -6.67,
+    "recent_low_price": 6910.39,
+    "low_diff_pct": 5.6
+  },
+  "NDX": {
+    "name": "纳斯达克100 (NDX)",
+    "ma_notified_dates": {
+      "200": "2026-11-27"
+    },
+    "last_date": "2026-11-27",
+    "last_close": 26726.39,
+    "ath_price": 31224.47,
+    "drawdown_pct": -14.41,
+    "recent_low_price": 25028.98,
+    "low_diff_pct": 6.78
+  }
+}
